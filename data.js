@@ -69,13 +69,29 @@ window.SITE_DATA = {
     { titulo: "Grupo de WhatsApp", conteudo: ["Use os grupos com respeito e para assuntos do condomínio."] }
   ],
 
+  // Arquivos ficam na pasta documents/. Basta adicionar uma linha aqui para um novo PDF.
   documentos: [
-    { titulo: "Manual de Manutenção (MRV)", categoria: "Manuais", href: "" },
-    { titulo: "Minuta do Regimento Interno", categoria: "Normas", href: "" },
-    { titulo: "Plantas", categoria: "Documentos", href: "" },
-    { titulo: "Documentos Lello", categoria: "Documentos", href: "" },
-    { titulo: "Procedimentos", categoria: "Documentos", href: "" },
-    { titulo: "Vagas de motos", categoria: "Documentos", href: "" }
+    { titulo: "Convenção do Condomínio", categoria: "Normas", href: "documents/convensao/ConvensaoSpazioBosqueMaia.pdf" },
+    { titulo: "Minuta do Regimento Interno", categoria: "Normas", href: "documents/minuta/Minuta Regimento Interno.pdf" },
+    { titulo: "Execução Fiscal – IPTU", categoria: "Jurídico", href: "documents/Execução Fiscal - IPTU_Imposto Predial e Territorial Urbano.pdf" },
+
+    { titulo: "Autorização de Acesso de Prestadores de Serviços", categoria: "Formulários Lello", href: "documents/lello_formularios/Autorizacao de Acesso de Prestadores de Servicos.pdf" },
+    { titulo: "Cadastro Complementar de Moradores", categoria: "Formulários Lello", href: "documents/lello_formularios/Cadastro Complementar de Moradores.pdf" },
+    { titulo: "Cadastro de Condôminos", categoria: "Formulários Lello", href: "documents/lello_formularios/Cadastro de Condominos.pdf" },
+    { titulo: "Comunicado de Obras e Instalações", categoria: "Formulários Lello", href: "documents/lello_formularios/Comunicado de Obras e Instalacoes.pdf" },
+
+    { titulo: "Planta Térreo – Torre 2", categoria: "Plantas", href: "documents/plantas_baixas/Planta_BosqueMaia_23_arq_T2_Térreo-2017.07.17.pdf" },
+    { titulo: "Planta Tipo – Torres 1 e 2", categoria: "Plantas", href: "documents/plantas_baixas/Pirituba_arq_exe_lote23_f02_tipo_t1et2_his_2017.12.15.pdf" },
+    { titulo: "Implantação – Lote 23", categoria: "Plantas", href: "documents/plantas_baixas/Pirituba_arq_exe_lote23_f14_impl_his_2017.12.15.pdf" },
+    { titulo: "Apartamento de canto", categoria: "Plantas", href: "documents/plantas_baixas/SP GRAND RESERVA PAULISTA_AP DE CANTO_R1.pdf" },
+    { titulo: "Projeto Cliente (hidráulica por apto)", categoria: "Plantas", href: "documents/plantas_baixas/Projeto Cliente - Bosque Maia 04.10.pdf" },
+    { titulo: "Planta Elétrica – Torres", categoria: "Plantas", href: "documents/plantas_baixas/Planta Eletrica_Torres.pdf" },
+    { titulo: "Planta Elétrica e Hidráulica", categoria: "Plantas", href: "documents/plantas_baixas/Planta_Eletrica_Hidraulica.pdf" },
+    { titulo: "Planta Hidráulica", categoria: "Plantas", href: "documents/plantas_baixas/Planta_Hidraulica.pdf" },
+    { titulo: "Esquema do Quadro de Carga", categoria: "Plantas", href: "documents/plantas_baixas/Esquema_Quadro de Carga.pdf" },
+    { titulo: "Infraestrutura – Lote 23", categoria: "Plantas", href: "documents/plantas_baixas/Infra Bosque Maia (Lote 23).pdf" },
+    { titulo: "Infraestrutura – Drenagem", categoria: "Plantas", href: "documents/plantas_baixas/Infra Bosque Maia - Drenagem.pdf" },
+    { titulo: "Infraestrutura – Esgoto", categoria: "Plantas", href: "documents/plantas_baixas/Infra Bosque Maia - Esgoto.pdf" }
   ],
 
   faq: [
@@ -83,7 +99,8 @@ window.SITE_DATA = {
     { p: "Como libero a entrada de visitantes ou carros?", r: "Pelo app Conviver MRV." },
     { p: "Qual o horário para obras e mudanças?", r: "Seg a sex 8h–17h e sáb 10h–16h. Domingos e feriados não é permitido." },
     { p: "Onde vejo a prestação de contas?", r: "No app Lello para Moradores ou no site da Lello." },
-    { p: "Gás natural", r: "Em breve." }
+    { p: "Como funciona o consumo de gás natural?", r: "Assista ao vídeo explicativo:", video: "o00QCdI845Q" },
+    { p: "Onde encontro os formulários da Lello (obras, cadastro, prestadores)?", r: "Na seção Documentos, categoria Formulários Lello. Imprima, preencha e entregue na portaria." }
   ],
 
   formularios: [

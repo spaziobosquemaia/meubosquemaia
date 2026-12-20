@@ -4,7 +4,7 @@
   const esc = (s = "") => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const ext = (href) => /^https?:/.test(href) ? ' target="_blank" rel="noopener"' : "";
   const btn = (l, cls = "") => l.href
-    ? `<a class="btn ${cls}" href="${esc(l.href)}"${ext(l.href)}>${esc(l.label)}</a>`
+    ? `<a class="btn ${cls}" href="${esc(/^(https?:|mailto:|tel:)/.test(l.href) ? l.href : encodeURI(l.href))}" target="_blank" rel="noopener">${esc(l.label)}</a>`
     : `<span class="btn off">${esc(l.label)} (em breve)</span>`;
   const icones = { whatsapp: "💬", telefone: "📞", email: "✉️", site: "🌐", endereco: "📍", pessoa: "👤" };
 
@@ -32,13 +32,15 @@
     regras: () => `<h2>Regras e normas</h2>${D.regras.map((r, i) => `
       <details ${i === 0 ? "open" : ""}><summary>${esc(r.titulo)}</summary>${r.conteudo.map(p => `<p>${esc(p)}</p>`).join("")}</details>`).join("")}`,
 
-    documentos: () => `<h2>Documentos e manuais</h2>
-      <div class="grid">${D.documentos.map(d => `
-        <div class="card"><span class="tag">${esc(d.categoria)}</span><h3 style="margin-top:8px">📄 ${esc(d.titulo)}</h3>
-        ${btn({ label: "Abrir", href: d.href })}</div>`).join("")}</div>`,
+    documentos: () => [...new Set(D.documentos.map(d => d.categoria))].map(cat => `
+      <h2>${esc(cat)}</h2>
+      <div class="grid">${D.documentos.filter(d => d.categoria === cat).map(d => `
+        <div class="card doc"><h3>📄 ${esc(d.titulo)}</h3>${btn({ label: "Abrir PDF", href: d.href })}</div>`).join("")}</div>`).join(""),
 
     duvidas: () => `<h2>Dúvidas frequentes</h2>${D.faq.map(f => `
-      <details><summary>${esc(f.p)}</summary><p>${esc(f.r)}</p></details>`).join("")}`,
+      <details><summary>${esc(f.p)}</summary><p>${esc(f.r)}</p>
+      ${f.video ? `<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${esc(f.video)}" title="${esc(f.p)}" loading="lazy" allowfullscreen
+        allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"></iframe></div>` : ""}</details>`).join("")}`,
 
     servicos: () => `<h2>Serviços de moradores</h2>
       <div class="grid">${D.servicos.map(s => `
