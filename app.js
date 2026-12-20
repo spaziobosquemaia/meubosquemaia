@@ -6,7 +6,7 @@
   const btn = (l, cls = "") => l.href
     ? `<a class="btn ${cls}" href="${esc(l.href)}"${ext(l.href)}>${esc(l.label)}</a>`
     : `<span class="btn off">${esc(l.label)} (em breve)</span>`;
-  const icones = { whatsapp: "💬", telefone: "📞", email: "✉️", site: "🌐", endereco: "📍" };
+  const icones = { whatsapp: "💬", telefone: "📞", email: "✉️", site: "🌐", endereco: "📍", pessoa: "👤" };
 
   const paginas = {
     inicio: () => `

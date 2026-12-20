@@ -21,11 +21,12 @@ window.SITE_DATA = {
       ]
     },
     {
-      titulo: "Administradora (Lello)", nome: "Resp.: Paulo Gomes",
+      titulo: "Administradora (Lello)", nome: "Gerente: Euclides Francisco dos Santos Faria",
       itens: [
-        { tipo: "telefone", label: "(11) 2797-7583 · seg–sex 8h30–17h", href: "tel:+551127977583" },
+        { tipo: "pessoa", label: "Consultor: Allan Costa de Melo Carvalho (1326)" },
+        { tipo: "email", label: "allan.carvalho@lello.com.br", href: "mailto:allan.carvalho@lello.com.br" },
+        { tipo: "telefone", label: "Filial: (11) 5908-4900", href: "tel:+551159084900" },
         { tipo: "email", label: "atendimento.condominios@lello.com.br", href: "mailto:atendimento.condominios@lello.com.br" },
-        { tipo: "email", label: "paulo.gomes@lello.com.br", href: "mailto:paulo.gomes@lello.com.br" },
         { tipo: "site", label: "lellocondominios.com.br", href: "https://www.lellocondominios.com.br/" }
       ]
     }
