@@ -34,8 +34,12 @@ window.SITE_DATA = {
 
   apps: [
     {
-      nome: "Conviver MRV",
-      usos: ["Aviso de correspondências", "Contato com o síndico", "Liberação de carros", "Liberação de pessoas"]
+      nome: "Conviver MRV (uCondo)",
+      usos: ["Aviso de correspondências", "Contato com o síndico", "Liberação de carros", "Liberação de pessoas"],
+      links: [
+        { label: "Acessar pelo site", href: "https://mrv.ucondo.com.br/login.aspx" },
+        { label: "Google Play", href: "https://play.google.com/store/apps/details?id=br.com.ucondo.mrv.android" }
+      ]
     },
     {
       nome: "Lello para Moradores",
