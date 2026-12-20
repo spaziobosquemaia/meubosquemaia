@@ -37,6 +37,8 @@ details p{margin:8px 0 0}
 .marca{display:flex;align-items:center;gap:10px}
 .marca img{height:46px;width:auto}
 .hero-logo{height:110px;background:#fff;border-radius:16px;padding:8px;float:right;margin-left:20px}
+.servico{display:flex;flex-direction:column}
+.servico img{width:calc(100% + 36px);margin:-18px -18px 14px;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r) var(--r) 0 0;background:var(--claro)}
 .doc h3{font-size:.98rem}
 .video{position:relative;padding-top:56.25%;margin-top:12px;border-radius:10px;overflow:hidden;max-width:720px}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}

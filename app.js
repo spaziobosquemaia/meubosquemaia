@@ -30,7 +30,8 @@
       <div>${D.grupos.map(g => btn(g)).join("")}</div>`,
 
     regras: () => `<h2>Regras e normas</h2>${D.regras.map((r, i) => `
-      <details ${i === 0 ? "open" : ""}><summary>${esc(r.titulo)}</summary>${r.conteudo.map(p => `<p>${esc(p)}</p>`).join("")}</details>`).join("")}`,
+      <details ${i === 0 ? "open" : ""}><summary>${esc(r.titulo)}</summary>${r.conteudo.map(p => `<p>${esc(p)}</p>`).join("")}
+      ${r.doc ? btn({ label: "Documento completo", href: r.doc }, "sec") : ""}</details>`).join("")}`,
 
     documentos: () => [...new Set(D.documentos.map(d => d.categoria))].map(cat => `
       <h2>${esc(cat)}</h2>
@@ -44,7 +45,9 @@
 
     servicos: () => `<h2>Serviços de moradores</h2>
       <div class="grid">${D.servicos.map(s => `
-        <div class="card"><h3>${esc(s.nome)}</h3><p class="sub">${esc(s.desc)}</p>${s.links.map(l => btn(l, "sec")).join("")}</div>`).join("")}</div>
+        <div class="card servico">${s.imagem ? `<img src="${esc(s.imagem)}" alt="${esc(s.nome)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}
+        <h3>${esc(s.nome)}</h3><p class="sub">${esc(s.desc)}</p>${s.links.map(l => btn(l, "sec")).join("")}</div>`).join("")}</div>
+      <p class="sub">Quer divulgar seu serviço aqui? Fale com a administração do grupo.</p>
       <h2>Fale com moradores</h2>
       <div>${D.moradores.map(m => btn({ label: "💬 " + m.nome, href: "https://wa.me/" + m.fone })).join("")}</div>`,
 
@@ -92,8 +95,55 @@
   });
   window.addEventListener("hashchange", render);
 
+  // ---- Prestadores vindos da planilha do Google ----
+  function parseCSV(txt) {
+    const rows = []; let row = [], cur = "", q = false;
+    for (let i = 0; i < txt.length; i++) {
+      const c = txt[i];
+      if (q) { if (c === '"' && txt[i + 1] === '"') { cur += '"'; i++; } else if (c === '"') q = false; else cur += c; }
+      else if (c === '"') q = true;
+      else if (c === ",") { row.push(cur); cur = ""; }
+      else if (c === "\n" || c === "\r") { if (c === "\r" && txt[i + 1] === "\n") i++; row.push(cur); rows.push(row); row = []; cur = ""; }
+      else cur += c;
+    }
+    if (cur || row.length) { row.push(cur); rows.push(row); }
+    return rows;
+  }
+  // Converte link de compartilhamento do Google Drive em imagem exibível
+  function imgURL(u = "") {
+    u = u.trim();
+    const m = u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?.*id=)([\w-]+)/);
+    return m ? `https://drive.google.com/thumbnail?id=${m[1]}&sz=w800` : u;
+  }
+  async function carregarServicos() {
+    if (!D.planilhaServicos) return;
+    try {
+      const r = await fetch(D.planilhaServicos, { cache: "no-store" });
+      if (!r.ok) throw new Error(r.status);
+      const [cab, ...linhas] = parseCSV(await r.text());
+      const col = (n) => cab.findIndex(h => h.trim().toLowerCase() === n);
+      const C = { ativo: col("ativo"), nome: col("nome"), desc: col("descricao"), img: col("imagem") };
+      const lista = linhas
+        .filter(l => l[C.nome] && /^(sim|s|x|true)$/i.test((l[C.ativo] || "").trim()))
+        .map(l => {
+          const links = [];
+          for (let k = 1; k <= 5; k++) {
+            const ln = col(`link${k}_nome`), lu = col(`link${k}_url`);
+            if (lu >= 0 && l[lu]) links.push({ label: l[ln] || "Link", href: l[lu].trim() });
+          }
+          return { nome: l[C.nome], desc: l[C.desc] || "", imagem: imgURL(l[C.img]), links };
+        });
+      if (lista.length) {
+        D.servicos = lista;
+        lista.forEach(s => add("servicos", s.nome, s.desc));
+        if ((location.hash.slice(1) || "inicio") === "servicos") render();
+      }
+    } catch (e) { console.warn("Planilha de serviços indisponível, usando lista local.", e); }
+  }
+
   $("#nome-site").textContent = D.nome;
   $("#endereco").textContent = D.endereco;
   $("#ano").textContent = new Date().getFullYear();
   render();
+  carregarServicos();
 })();

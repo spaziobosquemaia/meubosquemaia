@@ -49,8 +49,8 @@ window.SITE_DATA = {
   ],
 
   grupos: [
-    { label: "Grupo de WhatsApp 1", href: "https://chat.whatsapp.com/KNXZOvQnra76tihAWfxTlC" },
-    { label: "Grupo de WhatsApp 2", href: "https://chat.whatsapp.com/JAlPSYd6wPT4UP4Nw1VnUT" }
+    { label: "Avisos – Torre 01", href: "https://chat.whatsapp.com/KNXZOvQnra76tihAWfxTlC" },
+    { label: "Avisos – Torre 02", href: "https://chat.whatsapp.com/JAlPSYd6wPT4UP4Nw1VnUT" }
   ],
 
   regras: [
@@ -66,7 +66,20 @@ window.SITE_DATA = {
     },
     { titulo: "Silêncio", conteudo: ["Horário de silêncio das 22h às 8h."] },
     { titulo: "Normas do condomínio", conteudo: ["Consulte a minuta do Regimento Interno na seção Documentos."] },
-    { titulo: "Grupo de WhatsApp", conteudo: ["Use os grupos com respeito e para assuntos do condomínio."] }
+    {
+      titulo: "Grupo de WhatsApp",
+      doc: "https://docs.google.com/document/d/1OSzfl-72WIxWIAERZrOTYNrpnWJvKVLcoTCvOQmMDFQ/edit?tab=t.0",
+      conteudo: [
+        "Regras revisadas em 25/09/2024. Seus direitos terminam onde começam os do vizinho.",
+        "✅ Direitos: participar do grupo; fazer críticas construtivas; compartilhar soluções, ideias e conteúdo útil a todos; pedir esclarecimentos de forma ética e transparente.",
+        "📌 Deveres: ser educado e cordial; respeitar opiniões diferentes; mensagens claras e objetivas; formalizar dúvidas e problemas pelo livro da portaria, visitas presenciais, WhatsApp ou e-mail do síndico; bom senso no horário; seguir as orientações de conselheiros, subsíndicos e síndico; evitar áudios; tratar conflitos pessoais no privado; sem acusações, ameaças ou indiretas.",
+        "🚫 Proibido: ofender qualquer pessoa; mais de uma pessoa por apartamento no grupo; correntes ou notícias sem fonte confiável; conteúdo ofensivo sobre religião, posição social, gostos ou cultura; chamar a atenção de alguém no grupo (faça no privado); propaganda repetitiva.",
+        "⚠️ Punições: cada apartamento tem 3 avisos (não expiram). Depois: B7 – 7 dias fora do grupo; B14 – reincidência, 14 dias; B30 – nova reincidência, 30 dias a cada infração. Durante o banimento o apartamento fica sem representante.",
+        "🙋 Novos participantes: proprietários enviam aos administradores nome, telefone, apto/torre e print do app MRV como titular. Inquilinos informam também nome e telefone do proprietário para autorização; o proprietário sai do grupo (1 representante por apartamento).",
+        "📣 Divulgação de produtos/serviços: máximo de 4 fotos por postagem; não seja repetitivo. Para mais fotos, divida em postagens na semana, use colagem (Canva, Layout, PicsArt, PhotoGrid, Moldiv) ou um álbum do Google Fotos.",
+        "⚖️ Cada morador responde legalmente pelo que envia no grupo."
+      ]
+    }
   ],
 
   // Arquivos ficam na pasta documents/. Basta adicionar uma linha aqui para um novo PDF.
@@ -106,6 +119,10 @@ window.SITE_DATA = {
   formularios: [
     { label: "Cadastro de Empreendedores", href: "https://forms.gle/mUFshosJfphVBqF96" }
   ],
+
+  // Os prestadores vêm desta planilha do Google (editável sem mexer no site).
+  // Se ela não carregar, o site usa a lista "servicos" abaixo como reserva.
+  planilhaServicos: "https://docs.google.com/spreadsheets/d/10ErLrdxXD_VEtYVXSuHihBcFxcCRx1sdz9GZhXQlJyA/gviz/tq?tqx=out:csv",
 
   servicos: [
     { nome: "Loja Mobbe – moda feminina", desc: "Qualidade a preço justo.", links: [
