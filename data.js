@@ -117,7 +117,11 @@ window.SITE_DATA = {
   ],
 
   formularios: [
-    { label: "Cadastro de Empreendedores", href: "https://forms.gle/mUFshosJfphVBqF96" }
+    { label: "Cadastro no app MRV uCondo", icone: "📱", desc: "Solicite seu acesso ao Conviver MRV (uCondo).", href: "https://docs.google.com/forms/d/e/1FAIpQLSfP0QFE5vE0e8BCGxoSkmk7_Y45VAD3yMwWByDo5kisIOLSCQ/viewform" },
+    { label: "Entrada no grupo de WhatsApp", icone: "💬", desc: "Pedido de entrada no grupo principal de moradores (1 por apartamento).", href: "https://docs.google.com/forms/d/e/1FAIpQLSftpxmRpynMDe31Xa7NyxWPbWmmRTqAoRRcGJlzSjLvF_hatA/viewform" },
+    { label: "Melhorias e sugestões", icone: "💡", desc: "Envie ideias para melhorar o condomínio.", href: "https://docs.google.com/forms/d/e/1FAIpQLSd9fp4Wffqc2XVD6KXBFAFrWIJ9sF6J3hta6k3NzoIEZHgXrw/viewform" },
+    { label: "Reclamações e atendimentos", icone: "🛎️", desc: "Registre reclamações, ocorrências ou pedidos de manutenção.", href: "https://docs.google.com/forms/d/e/1FAIpQLScRSNMPECYdUwz-ePDwr-jWvGSNN5ECJp7RjzKwZE9_n_fw6Q/viewform" },
+    { label: "Cadastro de Empreendedores", icone: "🏪", desc: "Divulgue seu produto ou serviço.", href: "https://forms.gle/mUFshosJfphVBqF96" }
   ],
 
   // Os prestadores vêm desta planilha do Google (editável sem mexer no site).

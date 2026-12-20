@@ -52,7 +52,7 @@
       <div>${D.moradores.map(m => btn({ label: "💬 " + m.nome, href: "https://wa.me/" + m.fone })).join("")}</div>`,
 
     formularios: () => `<h2>Formulários</h2>
-      <div class="grid">${D.formularios.map(f => `<div class="card"><h3>📝 ${esc(f.label)}</h3>${btn({ label: "Preencher", href: f.href })}</div>`).join("")}</div>`
+      <div class="grid">${D.formularios.map(f => `<div class="card"><h3>${f.icone || "📝"} ${esc(f.label)}</h3>${f.desc ? `<p class="sub">${esc(f.desc)}</p>` : ""}${btn({ label: "Preencher", href: f.href })}</div>`).join("")}</div>`
   };
 
   // Índice de busca
@@ -65,7 +65,7 @@
   D.documentos.forEach(d => add("documentos", d.titulo, d.categoria));
   D.faq.forEach(f => add("duvidas", f.p, f.r));
   D.servicos.forEach(s => add("servicos", s.nome, s.desc));
-  D.formularios.forEach(f => add("formularios", f.label, ""));
+  D.formularios.forEach(f => add("formularios", f.label, f.desc || ""));
   const norm = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
   const busca = $("#busca"), res = $("#resultados");
