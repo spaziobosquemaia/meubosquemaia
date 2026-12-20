@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spazio Bosque Maia</title>
+  <meta name="description" content="Portal dos moradores do condomínio Spazio Bosque Maia">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="wrap topo-in">
+      <a href="#inicio" class="marca">🌳 <span id="nome-site">Spazio Bosque Maia</span></a>
+      <button class="menu-btn" aria-label="Abrir menu" aria-expanded="false">☰</button>
+      <nav id="nav">
+        <a href="#inicio">Início</a>
+        <a href="#regras">Regras</a>
+        <a href="#documentos">Documentos</a>
+        <a href="#duvidas">Dúvidas</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#formularios">Formulários</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <h1>Portal do Morador</h1>
+      <p id="endereco"></p>
+      <input id="busca" type="search" placeholder="🔍 Buscar em todo o site (ex.: mudança, salão, síndico)…" aria-label="Buscar">
+      <div id="resultados" class="resultados" hidden></div>
+    </div>
+  </section>
+
+  <main class="wrap" id="conteudo"></main>
+
+  <footer class="rodape">
+    <div class="wrap">© <span id="ano"></span> Condomínio Spazio Bosque Maia</div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
