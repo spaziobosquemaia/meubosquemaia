@@ -17,7 +17,7 @@ nav a.ativo,nav a:hover{color:var(--verde);border-color:var(--verde)}
 .resultados a{display:block;padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--txt)}
 .resultados a:hover{background:var(--claro)}
 .resultados small{color:var(--sub);display:block}
-main{padding:32px 20px 60px}
+main.wrap{padding-top:32px;padding-bottom:72px}
 h2{font-size:1.4rem;margin:36px 0 14px;color:var(--verde)}
 h2:first-child{margin-top:0}
 .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
